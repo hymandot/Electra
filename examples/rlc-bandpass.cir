@@ -1,0 +1,6 @@
+.title Series RLC band-pass
+V1 in 0 AC 1 0
+L1 in mid 10m
+C1 mid out 1u
+R1 out 0 20
+.end

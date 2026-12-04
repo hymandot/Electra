@@ -1,0 +1,4 @@
+.title Capacitive coupling without DC bias return
+Vinput in 0 DC 3 AC 1 0
+Ccouple in out 100n
+.end

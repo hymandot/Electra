@@ -1,0 +1,5 @@
+.title 4–20 mA industrial loop burden
+Iloop 0 sense DC 12m
+Rsense sense 0 250
+.tol Rsense 1%
+.end

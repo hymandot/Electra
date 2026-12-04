@@ -1,0 +1,5 @@
+.title RL series coil current
+V1 in 0 DC 0 STEP 0 1
+R1 in coil 10
+L1 coil 0 10m
+.end

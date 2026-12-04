@@ -1,0 +1,9 @@
+# Limitations
+
+- Circuits are linear, time invariant, and composed of R, L, C and ideal independent voltage/current sources. There are no semiconductor models, controlled sources, arbitrary waveforms, subcircuits, symbolic algebra, or schematic capture.
+- Transient uses a DC equilibrium, a fixed requested timestep, and an optional shortened final step. Independent sources support one step. There is no user-set initial charge or current, event-aligned adaptive stepping, higher-order integration, or frequency-domain noise analysis. Switch times between grid points appear at the next sample.
+- The dense solver and conservative limits bound work on low-end systems. Physically meaningful but ill-conditioned circuits may be refused. Ideal shorts or source loops can leave branch currents undetermined. Lossless ideal networks may be singular at exact resonance.
+- Tolerance sampling, corners, sensitivities and design constraints currently use DC traces. The only whole-interval certificate is the fixed-input, two-resistor divider. Declaring capacitors or inductors tolerant is allowed, but their values do not influence the linear DC solution.
+- Verification covers the parsed model. It does not characterize manufacturing distributions, correlated variations, temperature effects, mounting parasitics, or component nonlinearities.
+- The HTML report contains a limited summary and plot selection. CSV and JSON carry complete data. The desktop plots one trace at a time and does not provide plot zoom or an interactive cursor.
+- The release Linux GUI requires GTK 3 system libraries. The release binaries are dynamically linked against glibc. A Windows cross-build establishes executable format and imports. Native Windows 11 and 10 runtime and low-memory target status are tracked in [PROGRESS.md](PROGRESS.md).

@@ -1,0 +1,7 @@
+.title 5 V resistive divider
+V1 in 0 DC 5
+R1 in out 10k
+R2 out 0 10k
+.tol R1 5%
+.tol R2 5%
+.end
