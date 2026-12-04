@@ -44,14 +44,14 @@ def descendants(node, depth=0):
 
 def find(root, name, role=None):
     return next(
-        (node for node in descendants(root) if node.get_name() == name and (role is None or node.get_role_name() == role)),
+        (node for node in descendants(root) if node.get_name() == name and (role is None or node.get_role() == role)),
         None,
     )
 
 
 def app_for(process):
     return next(
-        (child for child in descendants(Atspi.get_desktop(0), 14) if child.get_role_name() == "application" and child.get_process_id() == process.pid),
+        (child for child in descendants(Atspi.get_desktop(0), 14) if child.get_role() == Atspi.Role.APPLICATION and child.get_process_id() == process.pid),
         None,
     )
 
@@ -61,11 +61,11 @@ def text_of(node):
 
 
 def select_text_fields(frame):
-    return [node for node in descendants(frame) if node.get_role_name() == "text" and "Text" in node.get_interfaces()]
+    return [node for node in descendants(frame) if node.get_role() == Atspi.Role.TEXT and "Text" in node.get_interfaces()]
 
 
 def click(root, label):
-    button = wait_for(lambda: find(root, label, "button"), label)
+    button = wait_for(lambda: find(root, label, Atspi.Role.PUSH_BUTTON), label)
     if not Atspi.Action.do_action(button, 0):
         raise RuntimeError(f"Could not activate {label}")
 
@@ -142,8 +142,8 @@ def main():
             sampler.start()
             try:
                 app = wait_for(lambda: app_for(process), "Electra application")
-                frame = wait_for(lambda: find(app, "Electra", "frame"), "Electra window")
-                wait_for(lambda: find(frame, "Ready", "label"), "ready status")
+                frame = wait_for(lambda: find(app, "Electra", Atspi.Role.FRAME), "Electra window")
+                wait_for(lambda: find(frame, "Ready", Atspi.Role.LABEL), "ready status")
                 startup.append(time.perf_counter() - started)
                 idle.append(current_kib(process.pid))
                 if attempt + 1 != options.startup_repeats:
@@ -156,7 +156,7 @@ def main():
                 wait_for(lambda: "501 points" in text_of(output), "transient results")
                 metrics["transient_click_to_result_seconds"] = time.perf_counter() - started
                 assert "v(out)" in text_of(output)
-                assert find(frame, "Result plot", "drawing area")
+                assert find(frame, "Result plot", Atspi.Role.DRAWING_AREA)
                 click(frame, "Next trace")
                 click(frame, "Phase / magnitude")
                 output_path = Path(temporary) / "transient.json"
@@ -173,16 +173,16 @@ def main():
                 dialog_path("Save Electra project", path, True)
                 wait_for(path.is_file, "saved project")
                 assert path.read_text().startswith("ELECTRA-PROJECT 1\ntran ")
-                wait_for(lambda: find(frame, "Project saved", "label"), "save status")
+                wait_for(lambda: find(frame, "Project saved", Atspi.Role.LABEL), "save status")
                 click(frame, "Open…")
                 dialog_path("Open netlist or Electra project", path, False)
-                wait_for(lambda: find(frame, "Opened", "label"), "project reopened through file chooser")
+                wait_for(lambda: find(frame, "Opened", Atspi.Role.LABEL), "project reopened through file chooser")
                 assert text_of(command).startswith("tran ")
                 assert "C1 out 0 1u" in text_of(editor)
                 process_reload = subprocess.Popen([str(options.binary.resolve()), str(path)], env=launch_env)
                 try:
                     other_app = wait_for(lambda: app_for(process_reload), "reopened project")
-                    other_frame = wait_for(lambda: find(other_app, "Electra", "frame"), "reopened window")
+                    other_frame = wait_for(lambda: find(other_app, "Electra", Atspi.Role.FRAME), "reopened window")
                     fields = wait_for(lambda: select_text_fields(other_frame) if len(select_text_fields(other_frame)) == 3 else None, "reopened editor fields")
                     assert text_of(fields[0]).startswith("tran ")
                     assert "C1 out 0 1u" in text_of(fields[1])
@@ -205,7 +205,7 @@ def main():
                 Atspi.EditableText.set_text_contents(editor, "\n".join(large))
                 Atspi.EditableText.set_text_contents(command, "mc v(n16) 0 5 50000 42")
                 click(frame, "Run")
-                wait_for(lambda: find(frame, "Running analysis…", "label"), "worker started")
+                wait_for(lambda: find(frame, "Running analysis…", Atspi.Role.LABEL), "worker started")
                 started = time.perf_counter()
                 click(frame, "Cancel")
                 wait_for(lambda: "cancelled" in text_of(output), "cooperative cancellation")
