@@ -2,7 +2,7 @@
 
 ## 0.1.0 engineering handoff
 
-The initial workspace contained no project files and had an empty read-only `.git` mount. The implementation and GitHub Actions workflow are ready to import into Git. No code was pushed or published.
+The initial engineering handoff preceded GitHub publication. The [v0.1.0 release](https://github.com/hymandot/Electra/releases/tag/v0.1.0) carries this source and the Linux and Windows archives.
 
 ### Completed
 
