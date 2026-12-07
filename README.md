@@ -8,6 +8,8 @@ Electra is an offline circuit simulator for linear RLC networks. The Rust engine
 - Verify voltage constraints with a rigorous enclosure for the supported resistor-divider topology.
 - Save projects locally and export CSV, JSON, or standalone HTML with plots.
 
+Maintained by [HymanCodes](https://github.com/hymandot).
+
 ## Install
 
 Download a platform archive from the [GitHub releases](https://github.com/hymandot/Electra/releases/latest).
