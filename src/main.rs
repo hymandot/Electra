@@ -1,5 +1,5 @@
 use electra::{Command, Format, Project, read_text, write_output};
-use std::{env, io, path::Path, process::ExitCode};
+use std::{env, io, io::Write, path::Path, process::ExitCode};
 
 const HELP: &str = "Electra — offline circuit analysis
 
@@ -38,15 +38,15 @@ fn main() -> ExitCode {
 fn run() -> electra::AppResult<u8> {
     let args: Vec<_> = env::args_os().skip(1).collect();
     let Some(name) = args.first().and_then(|value| value.to_str()) else {
-        print!("{HELP}");
+        write!(io::stdout().lock(), "{HELP}")?;
         return Ok(if args.is_empty() { 0 } else { 2 });
     };
     if matches!(name, "-h" | "--help" | "help") {
-        print!("{HELP}");
+        write!(io::stdout().lock(), "{HELP}")?;
         return Ok(0);
     }
     if matches!(name, "-V" | "--version") {
-        println!("Electra {}", env!("CARGO_PKG_VERSION"));
+        writeln!(io::stdout().lock(), "Electra {}", env!("CARGO_PKG_VERSION"))?;
         return Ok(0);
     }
     let input = args.get(1).ok_or("an input file is required; see --help")?;
