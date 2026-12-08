@@ -26,23 +26,24 @@ Extract the archive for your platform and keep the included examples and notices
 
 The nominal divider produces **2.5 V**. Its ideal independent ±5% resistor tolerances give analytical bounds of **2.375–2.625 V**. Certification encloses the bounds with outward rounding. Monte Carlo and corner outputs describe evaluations at specific component values. An all-in-range sample set gives an indeterminate whole-range verdict.
 
-Launch the desktop, open a netlist, enter an analysis command such as `tran 10u 5m --trace v(out)`, and select **Run**. Use **Save project** to keep the netlist and command together, and **Export** to write the result.
+The desktop opens with the divider example. Select **Run** for the operating point, or enter `verify v(out) 2.37 2.63` for the interval check. Open [`examples/rc-step.cir`](examples/rc-step.cir) and run `tran 10u 5m --trace v(out)` to plot the capacitor response. Use **Save project** to keep the netlist and command together, and **Export** to save an offline report.
 
 ## Build from source
 
 Rust 1.91.1, Rustfmt, Clippy, and a native linker are needed for development. The Linux desktop build links against GTK 3, GDK, GLib, GObject, ATK, and Cairo sonames. Windows native builds use the MSVC Rust target and Windows SDK. The first dependency fetch for Windows needs a crate cache or network access.
 
 ```sh
-cargo fmt --all -- --check
-cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
-cargo test --locked --workspace --all-features
 cargo build --locked --release
 ```
 
 Use `cargo build --locked --release --no-default-features --bin electra` for a headless build.
 
+## Architecture and project files
+
+[`crates/core/`](crates/core) parses netlists, stamps modified nodal analysis systems, solves them, and evaluates tolerance bounds. [`src/main.rs`](src/main.rs) provides the CLI, [`src/desktop/`](src/desktop) handles the native interface, and [`src/report.rs`](src/report.rs) formats exports. Both entry points use the same Rust engine. See the [netlist reference](docs/NETLIST.md) for supported elements, suffixes, and analysis options.
+
 ## Documentation
 
-[Quick start](docs/QUICK_START.md) · [User guide](docs/USER_GUIDE.md) · [Netlist syntax](docs/NETLIST.md) · [Architecture](docs/ARCHITECTURE.md) · [Mathematics](docs/MATHEMATICS.md) · [Algorithms](docs/ALGORITHMS.md) · [Validation](docs/VALIDATION.md) · [Benchmarks](docs/BENCHMARKS.md) · [Security](docs/SECURITY.md) · [Limitations](docs/LIMITATIONS.md) · [Exercises](docs/EXERCISES.md) · [Release preparation](docs/RELEASING.md) · [Progress](docs/PROGRESS.md)
+[User guide](docs/USER_GUIDE.md) · [Netlist syntax](docs/NETLIST.md) · [Architecture](docs/ARCHITECTURE.md) · [Mathematics](docs/MATHEMATICS.md) · [Algorithms](docs/ALGORITHMS.md) · [Validation](docs/VALIDATION.md) · [Benchmarks](docs/BENCHMARKS.md) · [Security](docs/SECURITY.md) · [Limitations](docs/LIMITATIONS.md) · [Exercises](docs/EXERCISES.md) · [Release preparation](docs/RELEASING.md) · [Progress](docs/PROGRESS.md)
 
 [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
