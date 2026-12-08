@@ -4,7 +4,7 @@ Build and maintain a usable, production-oriented, lightweight, offline-first cir
 
 ## Development
 
-- Work in the current Linux workspace or Codex Cloud. Inspect existing files, CPU, RAM, swap, storage, and available tools before substantial work. Adapt build parallelism to the environment.
+- Use a Linux workspace. Inspect existing files, CPU, RAM, swap, storage, and available tools before substantial work. Adapt build parallelism to the environment.
 - Preserve user files. Avoid privileged, destructive, and unrelated operations. Never push, publish, or create a release remotely without explicit authorization.
 - Build a verified vertical slice before expansion. The implementation sequence is DC and diagnostics, AC and transient, tolerance and verification, native workflows, then optimization and release.
 - Write absolutely no first-party source comments, doc comments, or docstrings, including in tests, scripts, and workflow code. Keep mathematical and architectural explanations in separate English Markdown documents.
